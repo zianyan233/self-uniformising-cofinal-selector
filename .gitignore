@@ -1,0 +1,12 @@
+.DS_Store
+.codex-tasks/
+lean/.lake/
+lean/*.olean
+lean/*.ilean
+__pycache__/
+*.pyc
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.xdv

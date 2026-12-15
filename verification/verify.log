@@ -1,0 +1,7 @@
+Limit fixtures: omega, omega*2, omega*5, omega^2
+Exact pair-query decodes and readouts: 832
+Exact pointwise cofinality witnesses: 18816
+Comparisons against independent tuple specification: 12304
+Exact ordinal-cut membership checks: 165376
+Fiber existence and unique-minimum checks: 264
+PASS

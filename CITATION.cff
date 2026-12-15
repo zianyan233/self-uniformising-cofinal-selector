@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this research artifact, cite this note and its source question."
+title: "A self-uniformising cofinal selector on countable ordinals"
+authors:
+  - name: "Lane 28 research artifact"
+version: 0.1.0
+date-released: 2026-12-15
+license: MIT
+references:
+  - type: conference-paper
+    title: "The Uniformisation of Monadic Second-Order Logic over Countable Ordinals"
+    authors:
+      - given-names: Thomas
+        family-names: Colcombet
+      - given-names: Alexander
+        family-names: Rabinovich
+    year: 2026
+    doi: "10.4230/LIPIcs.LICS.2026.30"

@@ -1,0 +1,169 @@
+\documentclass[11pt]{article}
+\usepackage[left=0.83in,right=0.83in,top=0.72in,bottom=0.76in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\linespread{0.95}
+\newtheorem{theorem}{Theorem}
+\newcommand{\MSO}{\mathrm{MSO}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\bit}{\mathrm{Bit}}
+\title{\vspace{-2em}A self-uniformising cofinal selector on countable ordinals}
+\author{Lane 28 research note}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Open Question 2 of Colcombet and Rabinovich (LICS 2026)
+affirmatively. There is a single operation $U$ selecting cofinal subsets
+of order type $\omega$ such that $\MSO[U]$ has uniformisation over all
+countable ordinals. The selector records a preassigned comparison bit
+by including or omitting the least input point. Three successor tracks
+let the logic read a well-order on sets using this bit. Least-witness
+selection then works for formulas that already use $U$.
+\end{abstract}
+
+\begin{theorem}
+There is a partial function $U$ on subsets of $\omega_1$, defined
+exactly when the input admits a cofinal subset of order type $\omega$,
+and returning such a subset. For every $\MSO[U]$ formula
+$\theta(\bar X,\bar Y)$ there is a single $\MSO[U]$ formula that
+uniformises $\theta$ simultaneously on all ordinals $\alpha<\omega_1$.
+\end{theorem}
+
+\paragraph{A selector that carries a bit.}
+Call $X$ eligible when the required subset exists. Then $X$ is nonempty
+and has no greatest point. Conversely a nonempty countable set of
+ordinals with no greatest point is eligible: enumerate it, and at each
+step choose a member greater than the preceding choice and the next
+enumerated point. In particular, adding or removing finitely many
+initial points from a cofinal $\omega$-sequence leaves a cofinal set of
+type $\omega$. Fix any eligible $X$, let $a=\min X$, and choose a cofinal
+subset $S_X$ of type $\omega$. Both $S_X\setminus\{a\}$ and
+$S_X\cup\{a\}$ are cofinal in $X$ and have type $\omega$. Thus any
+assigned predicate $b(X)$ on eligible sets can be realised as
+$a\in U(X)$, by choosing the second answer for true and the first for
+false. We use $U(X,Y)$ for the graph of this operation, which is false
+on ineligible $X$. The formula
+\[
+ \bit(X):=\exists a\,\exists Y\,
+     \bigl(a=\min(X)\wedge U(X,Y)\wedge a\in Y\bigr)
+\]
+then reads the bit; $a=\min(X)$ is an ordinary first-order test with the
+unary parameter $X$.
+
+\paragraph{Three tracks and the finite tail.}
+On the fixed order $\omega_1$, color positions with $0,1,2$: a position
+with no immediate predecessor has color $0$, and immediate successors
+advance cyclically. Such a coloring exists and is unique by transfinite
+recursion. On each initial segment $\alpha$, its restriction is the
+unique partition satisfying these same rules: a position has exactly
+the same predecessors there. Hence all three color predicates are
+uniformly MSO-definable, by quantifying a partition and imposing the
+local rules. Write $P_i$ for the global color classes.
+
+In an ambient $\alpha$ let $C$ be the initial segment of points $x$
+that lie in a subset of $\alpha$ with no greatest element. This is
+MSO-definable by $\exists Z[x\in Z\wedge\forall z\in Z\;\exists
+z'\in Z\ (z<z')]$. The property is downward closed: adjoining a
+smaller point to a set with no greatest point preserves that property.
+If $C$ is nonempty it has no greatest point, since any witnessing
+set for $x\in C$ contains a greater point also in $C$. The complement
+$T=\alpha\setminus C$ is finite. Otherwise the least point of $T$
+would be the first point of an increasing $\omega$-sequence in $T$,
+obtained by successively choosing the least unused point, contradicting
+its exclusion from $C$.
+
+Every position of $C$ has its next three successors in $C$: for a point
+of $C$, the least greater point exists there and is its immediate
+successor in $\alpha$. The color-$i$ points of $C$ are exactly the
+$i$-fold successors of the color-$0$ points of $C$, for $0\le i\le2$.
+Indeed a nonzero color must have a predecessor of the preceding color,
+and all predecessors stay in $C$. Let $I=C\cap P_0$ and write $s$ for
+immediate succession. For a subset $A\subseteq\alpha$ put
+\[
+   A_i=\{q\in I:s^i(q)\in A\}\quad(0\le i\le2).
+\]
+These three sets together with $A\cap T$ determine $A$. All the tests
+used here are MSO formulas; in particular $s^i(q)=z$ uses at most two
+successor steps, not ordinal arithmetic or a pairing predicate.
+
+\paragraph{A global comparison, one operation.}
+Choose once a strict well-order $W$ of $\Pow(P_0)$ by the well-ordering
+theorem. In the global order let
+\[
+ D_0(X)=\{q\in P_0:q\in X\},\qquad
+ D_1(X)=\{q\in P_0:s(q)\in X\}.
+\]
+Use the preceding bit construction with $b(X)$ defined by
+$D_0(X)\mathrel W D_1(X)$. This specifies one $U$ on its entire domain,
+without reference to the ambient countable ordinal or to any formula to
+be uniformised. For a copy of a countable ordinal, transport along its
+unique increasing isomorphism. If $X\subseteq\alpha$ and it is eligible, $U(X)\subseteq X$
+lies in $\alpha$ as required.
+
+For nonempty $C$ and $L,R\subseteq I$ form the query
+\[
+ Q(L,R)=L\;\cup\;\{s(q):q\in R\}\;\cup\;(C\cap P_2).
+\]
+The third track is cofinal without a greatest point in $C$: from any
+point in $C$ a point of color $2$ is reached within at most two
+successor steps, and a further such point is obtained after three more
+steps. Consequently $Q(L,R)$ is eligible even if both masks are empty.
+The three tracks are disjoint, so $D_0(Q)=L$ and $D_1(Q)=R$.
+For the latter identity, if a global successor of a color-$0$ point is in
+$Q$, it must be in the second track, and a point has at most one
+immediate predecessor. Therefore $\bit(Q(L,R))$ holds exactly when
+$L\mathrel W R$. The query is definable with set quantification and
+pointwise membership equivalences, so this comparison is definable in
+$\MSO[U]$. If $C$ is empty the masks are all empty and their strict
+comparison is simply false; do not query $U$ in this case.
+
+\paragraph{Selecting a least witness.}
+Compare subsets of $\alpha$ lexicographically on
+$(A_0,A_1,A_2,A\cap T)$. Use the comparison just defined on the first
+three coordinates; compare the finite tail by the first point of
+disagreement, with absence preceding presence. The latter test is
+first-order with set parameters. Equality of coordinates is pointwise
+equality. This defines a strict well-order $\prec$ on
+$\Pow(\alpha)$: the three factors are restrictions of a well-order,
+the last factor is a finite linear order, and a nonempty family in the
+lexicographic product has a least element by successively minimising
+coordinates among the remaining candidates. Injectivity of the
+coordinate map transfers this to subsets. Finite ordinals, including
+zero, are covered by the tail alone.
+
+For a finite output tuple use the lexicographic product $\prec_m$ of
+this order. The original paper uses monadic output variables; if point
+outputs are allowed, the same construction uses the ordinal order on
+point coordinates. Replace $\theta$ by
+\[
+ \theta(\bar X,\bar Y)\ \wedge \neg\exists\bar Z\,
+     \bigl(\theta(\bar X,\bar Z)\wedge\bar Z\prec_m\bar Y\bigr),
+\]
+with fresh variables and capture-avoiding renaming. In an empty fiber
+this formula has no witness; otherwise it holds for exactly the least
+witness. This is a syntactic construction with fixed comparison
+formulas and requires no effective presentation of $W$ or $U$. The
+formula $\theta$ may contain the very same $U$: the operation was
+already fixed, and the least element exists for every nonempty fiber,
+regardless of how the fiber was defined. This proves the theorem.
+
+\paragraph{Scope.}
+This answers the existential question in Section~6 of~\cite{CR}.
+It does not assert that every admissible selector is self-uniformising,
+and it does not provide a decision procedure for the expanded theory
+(Open Question~1). Choosing the global well-order is a classical
+existence argument. The supplementary Lean file verifies the
+cofinal-sequence, bit, disjoint-track decoding, and minimisation
+lemmas; the MSO definability and ordinal track interpretation above
+are given in ordinary mathematical prose.
+
+\begin{thebibliography}{1}
+\bibitem{CR}
+Thomas Colcombet and Alexander Rabinovich.
+\newblock The Uniformisation of Monadic Second-Order Logic over Countable Ordinals.
+\newblock In \emph{41st Annual Symposium on Logic in Computer Science}
+(LICS 2026), LIPIcs 380, 30:1--30:24. Schloss Dagstuhl, 2026.
+\newblock \href{https://doi.org/10.4230/LIPIcs.LICS.2026.30}{doi:10.4230/LIPIcs.LICS.2026.30}.
+\end{thebibliography}
+\end{document}
