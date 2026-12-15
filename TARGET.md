@@ -1,4 +1,4 @@
-# Lane 28 — A self-uniformising cofinal selector
+# A self-uniformising cofinal selector
 
 **Version of record.** Thomas Colcombet and Alexander Rabinovich,
 *The Uniformisation of Monadic Second-Order Logic over Countable Ordinals*,
@@ -26,8 +26,4 @@ separate question about decidability of the expansion.
 of record explicitly poses the question. Searches combining the exact
 title, author names, “Open Question 2”, “cofinal”, “well order”, and
 “uniformisation property” found the original articles/records and no
-earlier answer. A search restricted to the nominated GitHub account
-and the supplied 122-entry repository inventory, the six named
-exclusions, and the visible sibling lane targets/status/specifications
-did not match this question. There is no claim about unpublished work,
-unavailable lanes, or the part of December after the audit date.
+earlier answer. Repository and code searches found this preprint and the proceedings listing. This does not establish priority.

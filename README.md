@@ -1,5 +1,7 @@
 # A self-uniformising cofinal selector on countable ordinals
 
+Yuanhongde Wang · AI-assisted preprint
+
 An affirmative answer to **Open Question 2** of
 [Colcombet and Rabinovich, LICS 2026](https://doi.org/10.4230/LIPIcs.LICS.2026.30).
 There is one cofinal omega-selector U for which MSO extended by the
@@ -13,9 +15,9 @@ Choosing the least witness works even for formulas that already query U.
 | Artifact | Contents |
 |---|---|
 | [Paper](paper/main.pdf) · [TeX](paper/main.tex) | Complete proof |
-| [TARGET.md](TARGET.md) | Exact published question and overlap audit |
-| [REVIEW.md](REVIEW.md) | Adversarial referee audit |
-| [Lean](lean/CofinalSelector.lean) · [build log](lean/build.log) | Mathlib-checked core and axiom reports |
+| [TARGET.md](TARGET.md) | Published question and scope |
+| [REVIEW.md](REVIEW.md) | Internal adversarial audit |
+| [Lean](lean/CofinalSelector.lean) | Core lemmas and [seven axiom probes](lean/build.log) |
 | [Python](verification/verify.py) · [replay log](verification/verify.log) | Deterministic exact checks |
 | [STATUS.md](STATUS.md) | Gate results and scope |
 
@@ -23,17 +25,16 @@ Choosing the least witness works even for formulas that already query U.
 
 From the repository root:
 
+Use Lean 4.33.1 and the pinned Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`.
+
 ```sh
-python3 verification/verify.py
-bash lean/check.sh
-tectonic paper/main.tex
+python3 -B verification/verify.py
+cd lean
+lake exe cache get Mathlib.Data.Set.Countable Mathlib.Order.WellFounded Mathlib.SetTheory.Cardinal.Order
+bash verify.sh
 ```
 
-The Lake manifest pins Mathlib. On a fresh checkout, fetch the pinned
-build cache from the Lean project directory with
-`lake exe cache get` if desired. Use `bash lean/check.sh --update`
-only when intentionally updating. The script uses the sprint's shared
-lock for Lake build and update commands.
+To regenerate the PDF, run `pdflatex -halt-on-error main.tex` twice in `paper/`. Verify shipped files with `sha256sum -c SHA256SUMS` from the repository root. The seven Lean probes report only standard axioms.
 
 This is a classical existence result, not a decidability result for
 the expanded theory. The core formalisation is separate from the

@@ -1,0 +1,25 @@
+{
+  "title": "A self-uniformising cofinal selector on countable ordinals",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-15",
+  "status": "preprint",
+  "version": "0.1.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "problemSources": [
+    {
+      "label": "LICS 2026 · Colcombet–Rabinovich, §6, Open Question 2 (p. 30:20)",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol380-lics2026/html/LIPIcs.LICS.2026.30/LIPIcs.LICS.2026.30.html#Thmopenquestion2"
+    }
+  ],
+  "abstract": "A single cofinal selector makes its own monadic second-order expansion uniformising over all countable ordinals. The selector uses membership of the least point to encode a well-order. Three definable successor tracks then let the logic recover comparisons and choose least witnesses. This establishes existence, not decidability or a claim for every selector.",
+  "aiDisclosure": "AI-assisted research preprint; the independent AI audit is not human peer review.",
+  "verification": "Lean 4.33.1 checks cofinal sequences, coding and decoding, and least-witness selection; seven axiom queries report only standard axioms. The MSO syntax and ordinal interpretation are proved on paper. Exact Python fixtures check the coding and comparison rules.",
+  "github": "https://github.com/zianyan233/self-uniformising-cofinal-selector"
+}

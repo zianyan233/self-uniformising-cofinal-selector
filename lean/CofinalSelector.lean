@@ -142,7 +142,7 @@ theorem selector_carries_bit {α : Type*} [LinearOrder α] [WellFoundedLT α]
   let a (X : Set α) (h : ∃ Y, OmegaCofinal X Y) :=
     WellFounded.min wellFounded_lt X (nonempty_x X h)
   have ha (X : Set α) (h : ∃ Y, OmegaCofinal X Y) : IsLeast X (a X h) :=
-    ⟨WellFounded.min_mem _ _ _, fun _ hx => WellFoundedLT.min_le hx⟩
+    ⟨WellFounded.min_mem _ _ _, fun _ hx => wellFounded_lt.min_le hx⟩
   let ans (X : Set α) (h : ∃ Y, OmegaCofinal X Y) := (two_answers (ha X h) h (bit X)).choose
   have hs (X : Set α) (h : ∃ Y, OmegaCofinal X Y) :=
     (two_answers (ha X h) h (bit X)).choose_spec
@@ -185,22 +185,30 @@ theorem least_witness_uniformises {β γ : Type*} {r : β → β → Prop}
   refine ⟨⟨fun h => ?_, fun ⟨y, hy, _⟩ => ⟨y, hy.1⟩⟩, fun _ hy => hy.1⟩
   let S : Set β := {y | φ x y}
   have hs : S.Nonempty := h
-  let w := WellFounded.min (IsWellOrder.wf (r := r)) S hs
+  let w := WellFounded.min (IsWellFounded.wf (r := r)) S hs
   have hw : First r φ x w :=
-    ⟨WellFounded.min_mem (IsWellOrder.wf (r := r)) S hs,
-      fun _ hz => WellFounded.not_lt_min (IsWellOrder.wf (r := r)) S hz⟩
+    ⟨WellFounded.min_mem (IsWellFounded.wf (r := r)) S hs,
+      fun _ hz => WellFounded.not_lt_min (IsWellFounded.wf (r := r)) S hz⟩
   refine ⟨w, hw, fun z hz => ?_⟩
   rcases trichotomous_of r z w with hzw | he | hwz
   · exact (hw.2 z hz.1 hzw).elim
   · exact he
   · exact (hz.2 w hw.1 hwz).elim
 
-#print axioms admissible_basis
-#print axioms eligible_from_pad
-#print axioms two_answers
-#print axioms decodes
-#print axioms selector_carries_bit
-#print axioms well_order_from_selector
-#print axioms least_witness_uniformises
+
+
+
+
+
+
+
 
 end CofinalSelector
+
+#print axioms CofinalSelector.admissible_basis
+#print axioms CofinalSelector.eligible_from_pad
+#print axioms CofinalSelector.two_answers
+#print axioms CofinalSelector.decodes
+#print axioms CofinalSelector.selector_carries_bit
+#print axioms CofinalSelector.well_order_from_selector
+#print axioms CofinalSelector.least_witness_uniformises

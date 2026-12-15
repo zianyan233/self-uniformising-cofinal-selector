@@ -2,9 +2,12 @@ cff-version: 1.2.0
 message: "If you use this research artifact, cite this note and its source question."
 title: "A self-uniformising cofinal selector on countable ordinals"
 authors:
-  - name: "Lane 28 research artifact"
-version: 0.1.0
-date-released: 2026-12-15
+  - family-names: "Wang"
+    given-names: "Yuanhongde"
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+type: software
+version: "0.1.0"
+date-released: "2026-12-15"
 license: MIT
 references:
   - type: conference-paper
@@ -16,3 +19,12 @@ references:
         family-names: Rabinovich
     year: 2026
     doi: "10.4230/LIPIcs.LICS.2026.30"
+
+preferred-citation:
+  type: unpublished
+  title: "A self-uniformising cofinal selector on countable ordinals"
+  authors:
+    - family-names: "Wang"
+      given-names: "Yuanhongde"
+      orcid: "https://orcid.org/0009-0002-0915-1481"
+  year: 2026

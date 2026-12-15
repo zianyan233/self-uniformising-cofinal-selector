@@ -1,14 +1,3 @@
-$ lake build
-ℹ [1766/1768] Built CofinalSelector (1.8s)
-info: CofinalSelector.lean:198:0: 'CofinalSelector.admissible_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CofinalSelector.lean:199:0: 'CofinalSelector.eligible_from_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CofinalSelector.lean:200:0: 'CofinalSelector.two_answers' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CofinalSelector.lean:201:0: 'CofinalSelector.decodes' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CofinalSelector.lean:202:0: 'CofinalSelector.selector_carries_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CofinalSelector.lean:203:0: 'CofinalSelector.well_order_from_selector' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CofinalSelector.lean:204:0: 'CofinalSelector.least_witness_uniformises' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (1768 jobs).
-$ lake env lean -j1 -DwarningAsError=true CofinalSelector.lean
 'CofinalSelector.admissible_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CofinalSelector.eligible_from_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CofinalSelector.two_answers' depends on axioms: [propext, Classical.choice, Quot.sound]

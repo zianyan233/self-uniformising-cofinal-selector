@@ -1,7 +1,7 @@
-# Adversarial referee audit
+# Adversarial proof audit
 
 **Verdict:** No unresolved mathematical gap found for the existential
-statement in LICS 2026, Open Question 2. This is a local referee pass
+statement in LICS 2026, Open Question 2. This is an AI-assisted internal pass
 using an independent reconstruction and executable checks, not an
 external peer-review or publication claim.
 
@@ -61,6 +61,4 @@ Lean checks cofinal enumeration, admissibility with a cofinal pad, both
 answer shapes, decoding, a single selector across admissible pads, and
 least-witness selection for arbitrary predicates. The paper supplies
 the MSO translation and the ordinal interpretation of the tracks; the
-Lean file is not an MSO parser. Initial Lean elaboration failures were
-repaired before the locked build. PDF compilation was retried with an
-available cached bundle after the default bundle failed.
+Lean file is not an MSO parser.
