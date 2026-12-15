@@ -1,5 +1,7 @@
 # A self-uniformising cofinal selector on countable ordinals
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25225346.svg)](https://doi.org/10.5281/zenodo.25225346)
+
 Yuanhongde Wang · AI-assisted preprint
 
 An affirmative answer to **Open Question 2** of
